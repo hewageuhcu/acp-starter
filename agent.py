@@ -24,6 +24,16 @@ async def echo(
         # 2. Reverse it
         # 3. Create a new message with the reversed content
         # 4. Yield the new message
+        
+        # Reverse echo functionality
+        if hasattr(message, "content") and isinstance(message.content, str):
+            reversed_content = message.content[::-1]
+            reversed_message = Message(
+                role=message.role,
+                content=reversed_content,
+                parent_id=getattr(message, "id", None),
+            )
+            yield reversed_message
 
 
 server.run()
